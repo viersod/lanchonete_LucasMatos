@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lanchonete</title>
+</head>
+<body>
+    <script>
+        function pulaLinha(){
+            document.write("<br>" + "<br>");
+        }
+        function mostra(frase){
+            document.write(frase);
+            pulaLinha();
+        }
+        function calculaSubtotal(preco, quantidade){
+            return preco * quantidade;
+        }
+        function aplicaDesconto(valor, percentual){
+            return valor - (valor * percentual / 100);
+        }
+        function calculaTroco(valorPago, valorTotal){
+            return valorPago - valorTotal;
+        }
+        // defini o preco dos produtos
+        let precoCoxinha = 7;
+        let precoSuco = 6;
+        let precoPaoQueijo = 3.5;
+        
+        // defini as variaveis com perguntas ao cliente
+        let nomeCliente = prompt("Qual é o nome do cliente?");
+        let qtdCoxinha = parseInt(prompt(nomeCliente + ", quantas coxinhas você quer?"));
+        let qtdSuco = parseInt(prompt(nomeCliente + ", quantos sucos você quer?"));
+        let qtdPaoQueijo = parseInt(prompt(nomeCliente + ", quantos pães de queijo você quer?"));
+
+        // defini as variaveis de subtotal dos produtos, desconto e valor total com e sem desconto
+        let subTotalCoxinha = calculaSubtotal(precoCoxinha, qtdCoxinha);
+        let subTotalSuco = calculaSubtotal(precoSuco, qtdSuco);
+        let subTotalPaoQueijo = calculaSubtotal(precoPaoQueijo, qtdPaoQueijo);
+        let valorTotal = subTotalCoxinha + subTotalPaoQueijo + subTotalSuco;
+        let valorTotalComDesconto = aplicaDesconto(valorTotal, 20); //em (valorTotal, 20) o que define que o 20 é o percentual é a virgula, se eu colocasse mais de 1 variavel (valor1 + valor2 + valor3, 20) a virgula define que o segundo parametro é o 20
+
+        let valorPago = parseFloat(prompt(nomeCliente + ", o total com desconto é R$ " + valorTotalComDesconto + ". Quanto você vai pagar?")); // defino a variavel valor pago na pergunta em vez de usar a função mostra para possibilitar guardar a resposta do usuario
+
+        let trocoRetorno = calculaTroco(valorPago, valorTotalComDesconto); //defino a variavel de troco após todas as perguntas, se não da erro de undefined (nao definido). Também usei (valorPago, valorTotalComDesconto) pois o usuário paga o valor com desconto, não faz sentido usar valorTotal se ele não vai pagar o valor cheio (descobri da melhor forma).
+
+        mostra("Pedido de " + nomeCliente);
+        mostra("Coxinhas: R$ " + subTotalCoxinha);
+        mostra("Sucos: R$ " + subTotalSuco);
+        mostra("pães de queijo: R$ " + subTotalPaoQueijo);          //uso a função mostra com pulaLinha, usando + para concatenação, assim como no php se usa . no javascript usa +
+        mostra("Total do pedido: R$ " + valorTotal);
+        mostra("Total com 20% de desconto: R$ " + valorTotalComDesconto);
+        mostra("Valor pago: R$ " + valorPago);
+        mostra("Troco: R$ " + trocoRetorno);
+        </script>
+</body>
+</html>
